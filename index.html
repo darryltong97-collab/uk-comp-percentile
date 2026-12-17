@@ -60,8 +60,6 @@ html { scroll-behavior:smooth; }
 main h2::before, .tv-eyebrow::before { counter-increment:tv; content:counter(tv, decimal-leading-zero); color:var(--tv-accent); font-family:'Chakra Petch', sans-serif; font-weight:700; font-size:.78em; letter-spacing:.12em; margin-right:.6rem; }
 main h2 { text-transform:uppercase; letter-spacing:.06em; }
 
-/* light mode: amber accent in place of emerald text */
-.text-emerald-600, .text-emerald-700 { color:#b45309; }
 
 /* ---------- dark palette ---------- */
 html.dark body, html.dark .dark\:bg-slate-950 { background-color:#15151a; color:#e8e0d0; }
@@ -84,12 +82,12 @@ html.dark .dark\:text-white, html.dark .dark\:text-slate-100, html.dark .dark\:t
 html.dark .dark\:text-slate-300, html.dark .dark\:hover\:text-slate-200:hover { color:#d9c2a0; }
 html.dark .dark\:text-slate-400, html.dark .dark\:text-slate-500, html.dark .text-slate-400, html.dark .text-slate-500, html.dark .dark\:text-slate-600 { color:#9a9a90; }
 html.dark .uppercase.text-slate-400, html.dark .uppercase.dark\:text-slate-500 { color:#a78463; }
-/* emerald accents -> amber (dark); rose/red stays for bad, scenario dots and chart colours untouched */
-html.dark .dark\:text-emerald-400, html.dark .text-emerald-400, html.dark .text-emerald-700 { color:#ffb347; }
-html.dark .dark\:bg-emerald-500\/10, html.dark .dark\:bg-emerald-500\/15, html.dark .dark\:bg-emerald-500\/5 { background-color:rgba(255,179,71,.1); }
-html.dark .dark\:border-emerald-500\/30 { border-color:rgba(255,179,71,.3); }
-html.dark .dark\:border-emerald-500\/20 { border-color:rgba(255,179,71,.2); }
-html.dark .dark\:focus-within\:ring-emerald-500\/30:focus-within, html.dark .dark\:focus\:ring-emerald-500\/30:focus { --tw-ring-color:rgba(255,179,71,.3); }
+/* emerald accents -> tavern green (dark); rose/red stays for bad; amber is for accents only */
+html.dark .dark\:text-emerald-400, html.dark .text-emerald-400, html.dark .text-emerald-700 { color:#6fd65a; }
+html.dark .dark\:bg-emerald-500\/10, html.dark .dark\:bg-emerald-500\/15, html.dark .dark\:bg-emerald-500\/5 { background-color:rgba(111,214,90,.1); }
+html.dark .dark\:border-emerald-500\/30 { border-color:rgba(111,214,90,.3); }
+html.dark .dark\:border-emerald-500\/20 { border-color:rgba(111,214,90,.2); }
+html.dark .dark\:focus-within\:ring-emerald-500\/30:focus-within, html.dark .dark\:focus\:ring-emerald-500\/30:focus { --tw-ring-color:rgba(111,214,90,.3); }
 html.dark input:focus, html.dark select:focus { outline-color:#ffb347; }
 html.dark .rounded-2xl.shadow-sm { box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.28); }
 html.dark ::-webkit-scrollbar-thumb { background:#45474d; }
@@ -131,8 +129,8 @@ html:not(.dark) .tv-marker { background:#b45309; border-color:#fff; box-shadow:0
   .tv-dot[aria-current="true"]::before { width:11px; height:11px; background:#ffb347; opacity:1; box-shadow:0 0 12px rgba(255,179,71,.7); }
   html:not(.dark) .tv-dot[aria-current="true"]::before { background:#b45309; box-shadow:none; }
   .tv-dot:focus-visible { outline:2px solid #ffb347; outline-offset:2px; border-radius:50%; }
-  .tv-pill { position:absolute; right:30px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:.28rem .7rem; border-radius:999px; border:1px solid #ffb347; background:#15151a; color:#ffb347; font:700 .66rem/1 'Chakra Petch', sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:0; pointer-events:none; transition:opacity .2s; }
-  .tv-dot[aria-current="true"] .tv-pill, .tv-dot:hover .tv-pill, .tv-dot:focus-visible .tv-pill { opacity:1; }
+  .tv-pill { position:absolute; right:30px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:.28rem .7rem; border-radius:999px; border:1px solid #ffb347; background:#15151a; box-shadow:0 4px 14px rgba(0,0,0,.5); color:#ffb347; font:700 .66rem/1 'Chakra Petch', sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .tv-dot:hover .tv-pill, .tv-dot:focus-visible .tv-pill { opacity:1; }
   @media (prefers-reduced-motion: reduce) { .tv-dot::before, .tv-pill { transition:none; } }
 }
 </style></head>
@@ -2965,10 +2963,12 @@ html:not(.dark) .tv-marker { background:#b45309; border-color:#fff; box-shadow:0
 
     // numbered sections + dot rail
     // Tax and regional cards sit side by side on desktop, so they share one dot (their grid).
+    const short = { 'UK Income Percentile Curve': 'Curve', 'Within-Industry Comparison Matrix': 'Sectors', 'Side-by-Side Scenario Comparison': 'Compare' };
     const secs = [['Result', document.querySelector('.tv-headline')]];
     document.querySelectorAll('main h2').forEach((h) => {
       let el = h.closest('.rounded-2xl'), label = h.firstChild.textContent.trim().replace(/\s+/g, ' ');
       if (el.parentElement.classList.contains('lg:grid-cols-2')) { el = el.parentElement; label = 'Tax & region'; }
+      else label = short[label] || label;
       if (!secs.some(([, e]) => e === el)) secs.push([label, el]);
     });
     const rail = document.querySelector('.tv-rail');
