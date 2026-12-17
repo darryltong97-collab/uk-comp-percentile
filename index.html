@@ -12,7 +12,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            mono: ['Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             slate: {
@@ -26,11 +26,10 @@
   </script>
   <!-- Station Tavern theme: default dark unless the user saved "light" -->
   <script>try { if (localStorage.getItem('tv-theme') !== 'light') document.documentElement.classList.add('dark'); } catch (e) { document.documentElement.classList.add('dark'); }</script>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Chakra+Petch:wght@600;700&amp;display=swap" rel="stylesheet">
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Fraunces (headings) & Inter (body, numbers, labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     .tabular-nums { font-variant-numeric: tabular-nums; }
     /* Custom subtle scrollbars */
@@ -48,17 +47,19 @@
 /* Station Tavern restyle. Overrides only; calculator JS untouched. Dark rules use html.dark + class to beat Tailwind. */
 :root { --tv-amber:#ffb347; --tv-rust:#b5562f; --tv-accent:#b45309; --tv-text:#1e293b; --tv-muted:#64748b; --tv-line:#e2e8f0; --tv-well:#f1f5f9; }
 html.dark { --tv-accent:#ffb347; --tv-text:#e8e0d0; --tv-muted:#a78463; --tv-line:#35373e; --tv-well:#191a20; }
-html, body, button, input, select { font-family:'Barlow', system-ui, -apple-system, sans-serif; }
-h1, h2, h3, .font-mono, .tv-display { font-family:'Chakra Petch', 'Barlow', system-ui, sans-serif; }
+html, body, button, input, select { font-family:'Inter', system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family:'Fraunces', Georgia, serif; font-weight:600; }
+.font-mono, .tv-display { font-family:'Inter', system-ui, sans-serif; }
 .font-mono, .tv-display, .tv-readout b { font-variant-numeric:tabular-nums; }
+svg text { font-family:'Inter', system-ui, sans-serif; } /* chart tick labels carry an inline JetBrains attribute; CSS overrides it */
 main { counter-reset:tv; }
 html { scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 [id^="sec-"] { scroll-margin-top:84px; }
 
 /* numbered headings (01, 02 ...) */
-main h2::before, .tv-eyebrow::before { counter-increment:tv; content:counter(tv, decimal-leading-zero); color:var(--tv-accent); font-family:'Chakra Petch', sans-serif; font-weight:700; font-size:.78em; letter-spacing:.12em; margin-right:.6rem; }
-main h2 { text-transform:uppercase; letter-spacing:.06em; }
+main h2::before, .tv-eyebrow::before { counter-increment:tv; content:counter(tv, decimal-leading-zero); color:var(--tv-accent); font-family:'Inter', sans-serif; font-weight:700; font-size:.78em; letter-spacing:.12em; margin-right:.6rem; }
+main h2 { text-transform:uppercase; letter-spacing:.02em; }
 
 
 /* ---------- dark palette ---------- */
@@ -94,29 +95,29 @@ html.dark ::-webkit-scrollbar-thumb { background:#45474d; }
 html.dark main h2 { color:#e8e0d0; }
 
 /* ---------- header readout ---------- */
-.tv-readout { display:none; font:600 .72rem/1 'Chakra Petch', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tv-muted); white-space:nowrap; }
+.tv-readout { display:none; font:600 .72rem/1 'Inter', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tv-muted); white-space:nowrap; }
 .tv-readout b { color:var(--tv-accent); font-weight:700; }
 @media (min-width:640px) { .tv-readout { display:block; } }
 
 /* ---------- as-of line ---------- */
-.tv-asof { font:500 .7rem/1.5 'Chakra Petch', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tv-muted); }
+.tv-asof { font:500 .7rem/1.5 'Inter', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tv-muted); }
 .tv-asof b { color:var(--tv-accent); font-weight:700; }
 
 /* ---------- headline block ---------- */
 .tv-headline { position:relative; padding:1.4rem 1.5rem 1.2rem; border-radius:1rem; border:1px solid var(--tv-line); background:#fff; overflow:hidden; }
 html.dark .tv-headline { background:linear-gradient(135deg,#23252b 0%,#1d1f25 100%); box-shadow:0 8px 30px rgba(0,0,0,.35), inset 0 0 80px rgba(255,179,71,.04); }
-.tv-eyebrow { font:600 .72rem/1 'Chakra Petch', sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--tv-muted); }
-.tv-big { font:700 clamp(2.8rem, 9vw, 5.6rem)/1 'Chakra Petch', sans-serif; letter-spacing:.01em; text-transform:uppercase; color:var(--tv-accent); margin:.7rem 0 .55rem; font-variant-numeric:tabular-nums; }
+.tv-eyebrow { font:600 .72rem/1 'Inter', sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--tv-muted); }
+.tv-big { font:600 clamp(2.8rem, 9vw, 5.6rem)/1 'Fraunces', Georgia, serif; letter-spacing:0; text-transform:uppercase; color:var(--tv-accent); margin:.7rem 0 .55rem; font-variant-numeric:tabular-nums; }
 html.dark .tv-big { color:#e8e0d0; text-shadow:0 0 28px rgba(255,179,71,.28); }
 html.dark .tv-big .tv-num { color:#ffb347; }
-.tv-sub { font:500 .98rem/1.4 'Barlow', sans-serif; color:var(--tv-text); opacity:.85; }
-.tv-sub b { font-family:'Chakra Petch', sans-serif; color:var(--tv-accent); font-weight:700; }
+.tv-sub { font:500 .98rem/1.4 'Inter', sans-serif; color:var(--tv-text); opacity:.85; }
+.tv-sub b { font-family:'Inter', sans-serif; color:var(--tv-accent); font-weight:700; }
 .tv-track { position:relative; height:6px; margin:1.6rem .5rem .5rem; border-radius:999px; background:var(--tv-line); }
 html.dark .tv-track { background:linear-gradient(90deg,#35373e,#45474d 70%,#b5562f); }
 .tv-marker { position:absolute; top:50%; left:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#ffb347; border:2px solid #fff3d6; box-shadow:0 0 14px 3px rgba(255,179,71,.65); transition:left .5s ease; animation:tvPulse 2.4s ease-in-out infinite; }
 html:not(.dark) .tv-marker { background:#b45309; border-color:#fff; box-shadow:0 0 0 3px rgba(180,83,9,.2); }
 @keyframes tvPulse { 50% { box-shadow:0 0 22px 6px rgba(255,179,71,.85); } }
-.tv-ticks { display:flex; justify-content:space-between; margin:.9rem .25rem 0; font:600 .62rem/1 'Chakra Petch', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--tv-muted); }
+.tv-ticks { display:flex; justify-content:space-between; margin:.9rem .25rem 0; font:600 .62rem/1 'Inter', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--tv-muted); }
 @media (prefers-reduced-motion: reduce) { .tv-marker { animation:none; transition:none; } html.dark .tv-big { text-shadow:none; } }
 
 /* ---------- dot rail ---------- */
@@ -129,7 +130,7 @@ html:not(.dark) .tv-marker { background:#b45309; border-color:#fff; box-shadow:0
   .tv-dot[aria-current="true"]::before { width:11px; height:11px; background:#ffb347; opacity:1; box-shadow:0 0 12px rgba(255,179,71,.7); }
   html:not(.dark) .tv-dot[aria-current="true"]::before { background:#b45309; box-shadow:none; }
   .tv-dot:focus-visible { outline:2px solid #ffb347; outline-offset:2px; border-radius:50%; }
-  .tv-pill { position:absolute; right:30px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:.28rem .7rem; border-radius:999px; border:1px solid #ffb347; background:#15151a; box-shadow:0 4px 14px rgba(0,0,0,.5); color:#ffb347; font:700 .66rem/1 'Chakra Petch', sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .tv-pill { position:absolute; right:30px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:.28rem .7rem; border-radius:999px; border:1px solid #ffb347; background:#15151a; box-shadow:0 4px 14px rgba(0,0,0,.5); color:#ffb347; font:700 .66rem/1 'Inter', sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:0; pointer-events:none; transition:opacity .2s; }
   .tv-dot:hover .tv-pill, .tv-dot:focus-visible .tv-pill { opacity:1; }
   @media (prefers-reduced-motion: reduce) { .tv-dot::before, .tv-pill { transition:none; } }
 }
